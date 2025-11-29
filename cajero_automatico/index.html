@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PANQUESITOS JERMARCAL Bank</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="cajero-container">
+        <!-- Cabecera mejorada -->
+        <header class="cabecera-cajero">
+            <div class="logo">
+                <img src="imagenes/logo_panquesitos.jpg" alt="PANQUESITOS JERMARCAL Bank">
+            </div>
+            <h1>PANQUESITOS JERMARCAL Bank</h1>
+            <div class="indicador-online">
+                <div class="punto-verde"></div>
+                <span>EN LÍNEA</span>
+            </div>
+        </header>
+        
+        <!-- Cuerpo principal del cajero -->
+        <main class="cuerpo-cajero">
+            <!-- Pantalla principal BLANCA como pediste -->
+            <div class="pantalla">
+                <div class="opcion opcion-superior-izquierda" data-opcion="retirar">
+                    <div class="icono-opcion">💵</div>
+                    <span class="texto-opcion">Retirar</span>
+                    <div class="efecto-opcion"></div>
+                </div>
+                <div class="opcion opcion-superior-derecha" data-opcion="depositar">
+                    <div class="icono-opcion">📥</div>
+                    <span class="texto-opcion">Depositar</span>
+                    <div class="efecto-opcion"></div>
+                </div>
+                <div class="opcion opcion-inferior-izquierda" data-opcion="pago-servicio">
+                    <div class="icono-opcion">⚡</div>
+                    <span class="texto-opcion">Pago Servicio</span>
+                    <div class="efecto-opcion"></div>
+                </div>
+                <div class="opcion opcion-inferior-derecha" data-opcion="consulta">
+                    <div class="icono-opcion">📊</div>
+                    <span class="texto-opcion">Consulta</span>
+                    <div class="efecto-opcion"></div>
+                </div>
+                
+                <!-- Mensaje de bienvenida -->
+                <div class="mensaje-bienvenida">
+                    <h2>Bienvenido</h2>
+                    <p>Seleccione una operación</p>
+                </div>
+            </div>
+            
+            <!-- Lector de tarjeta mejorado -->
+            <div class="lector-tarjeta">
+                <div class="ranura-tarjeta">
+                    <div class="efecto-ranura"></div>
+                </div>
+                <div class="luz-indicadora"></div>
+                <p class="leyenda-tarjeta">Inserte su tarjeta</p>
+            </div>
+            
+            <!-- Teclado completo con letras y números -->
+            <div class="teclado-completo">
+                <!-- Fila de números -->
+                <div class="fila-teclado">
+                    <div class="tecla" data-tecla="1">
+                        <span class="numero">1</span>
+                    </div>
+                    <div class="tecla" data-tecla="2">
+                        <span class="numero">2</span>
+                    </div>
+                    <div class="tecla" data-tecla="3">
+                        <span class="numero">3</span>
+                    </div>
+                    <div class="tecla" data-tecla="4">
+                        <span class="numero">4</span>
+                    </div>
+                    <div class="tecla" data-tecla="5">
+                        <span class="numero">5</span>
+                    </div>
+                    <div class="tecla" data-tecla="6">
+                        <span class="numero">6</span>
+                    </div>
+                    <div class="tecla" data-tecla="7">
+                        <span class="numero">7</span>
+                    </div>
+                    <div class="tecla" data-tecla="8">
+                        <span class="numero">8</span>
+                    </div>
+                    <div class="tecla" data-tecla="9">
+                        <span class="numero">9</span>
+                    </div>
+                    <div class="tecla" data-tecla="0">
+                        <span class="numero">0</span>
+                    </div>
+                </div>
+                
+                <!-- Fila de letras QWERTY -->
+                <div class="fila-teclado">
+                    <div class="tecla" data-tecla="Q">
+                        <span class="letra">Q</span>
+                    </div>
+                    <div class="tecla" data-tecla="W">
+                        <span class="letra">W</span>
+                    </div>
+                    <div class="tecla" data-tecla="E">
+                        <span class="letra">E</span>
+                    </div>
+                    <div class="tecla" data-tecla="R">
+                        <span class="letra">R</span>
+                    </div>
+                    <div class="tecla" data-tecla="T">
+                        <span class="letra">T</span>
+                    </div>
+                    <div class="tecla" data-tecla="Y">
+                        <span class="letra">Y</span>
+                    </div>
+                    <div class="tecla" data-tecla="U">
+                        <span class="letra">U</span>
+                    </div>
+                    <div class="tecla" data-tecla="I">
+                        <span class="letra">I</span>
+                    </div>
+                    <div class="tecla" data-tecla="O">
+                        <span class="letra">O</span>
+                    </div>
+                    <div class="tecla" data-tecla="P">
+                        <span class="letra">P</span>
+                    </div>
+                </div>
+                
+                <!-- Fila de letras ASDF -->
+                <div class="fila-teclado">
+                    <div class="tecla" data-tecla="A">
+                        <span class="letra">A</span>
+                    </div>
+                    <div class="tecla" data-tecla="S">
+                        <span class="letra">S</span>
+                    </div>
+                    <div class="tecla" data-tecla="D">
+                        <span class="letra">D</span>
+                    </div>
+                    <div class="tecla" data-tecla="F">
+                        <span class="letra">F</span>
+                    </div>
+                    <div class="tecla" data-tecla="G">
+                        <span class="letra">G</span>
+                    </div>
+                    <div class="tecla" data-tecla="H">
+                        <span class="letra">H</span>
+                    </div>
+                    <div class="tecla" data-tecla="J">
+                        <span class="letra">J</span>
+                    </div>
+                    <div class="tecla" data-tecla="K">
+                        <span class="letra">K</span>
+                    </div>
+                    <div class="tecla" data-tecla="L">
+                        <span class="letra">L</span>
+                    </div>
+                </div>
+                
+                <!-- Fila de letras ZXCV y botones especiales -->
+                <div class="fila-teclado">
+                    <div class="tecla tecla-especial tecla-cancelar" data-tecla="CANCEL">
+                        <span>CANCEL</span>
+                    </div>
+                    <div class="tecla" data-tecla="Z">
+                        <span class="letra">Z</span>
+                    </div>
+                    <div class="tecla" data-tecla="X">
+                        <span class="letra">X</span>
+                    </div>
+                    <div class="tecla" data-tecla="C">
+                        <span class="letra">C</span>
+                    </div>
+                    <div class="tecla" data-tecla="V">
+                        <span class="letra">V</span>
+                    </div>
+                    <div class="tecla" data-tecla="B">
+                        <span class="letra">B</span>
+                    </div>
+                    <div class="tecla" data-tecla="N">
+                        <span class="letra">N</span>
+                    </div>
+                    <div class="tecla" data-tecla="M">
+                        <span class="letra">M</span>
+                    </div>
+                    <div class="tecla tecla-especial tecla-clear" data-tecla="CLEAR">
+                        <span>CLEAR</span>
+                    </div>
+                </div>
+                
+                <!-- Fila con teclas especiales -->
+                <div class="fila-teclado">
+                    <div class="tecla tecla-especial tecla-izquierda" data-tecla="LEFT">
+                        <span>←</span>
+                    </div>
+                    <div class="tecla tecla-especial tecla-espacio" data-tecla=" ">
+                        <span>ESPACIO</span>
+                    </div>
+                    <div class="tecla tecla-especial tecla-derecha" data-tecla="RIGHT">
+                        <span>→</span>
+                    </div>
+                    <div class="tecla tecla-especial tecla-borrar" data-tecla="BACKSPACE">
+                        <span>BORRAR</span>
+                    </div>
+                    <div class="tecla tecla-especial tecla-enter" data-tecla="ENTER">
+                        <span>ENTER</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Footer del cajero -->
+        <footer class="pie-cajero">
+            <div class="info-seguridad">
+                <span class="icono-seguridad">🔒</span>
+                <span>Transacción Segura</span>
+            </div>
+            <div class="marca-agua">
+                <span>TESi - Lenguajes y Autómatas II</span>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Overlay de ayuda -->
+    <div class="overlay-ayuda" style="display: none;">
+        <div class="mensaje-ayuda">
+            <h3>Ayuda - PANQUESITOS JERMARCAL Bank</h3>
+            <p>Seleccione una operación haciendo clic en las opciones de la pantalla.</p>
+            <p>Cada operación requiere que ingrese la secuencia correcta de tokens/pasos.</p>
+            <p>Use el teclado numérico para ingresar su selección.</p>
+            <button class="btn-cerrar-ayuda">Entendido</button>
+        </div>
+    </div>
+    
+    <script src="js/main.js"></script>
+</body>
+</html>

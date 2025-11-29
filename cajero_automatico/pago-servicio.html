@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pago Servicio - PANQUESITOS JERMARCAL Bank</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/pago-servicio.css">
+</head>
+<body>
+    <div class="cajero-container">
+        <header class="cabecera-cajero">
+            <div class="logo">
+                <img src="imagenes/logo_panquesitos.jpg" alt="PANQUESITOS JERMARCAL Bank">
+            </div>
+            <h1>PANQUESITOS JERMARCAL Bank</h1>
+            <div class="indicador-online">
+                <div class="punto-verde"></div>
+                <span>OPERANDO</span>
+            </div>
+        </header>
+        
+        <main class="cuerpo-cajero">
+            <!-- Pantalla BLANCA - MISMO TAMAÑO EXACTO -->
+            <div class="pantalla">
+                <div class="contenido-pago-servicio">
+                    <h2 class="titulo-operacion">PAGO DE SERVICIOS</h2>
+                    
+                    <div class="lista-pasos">
+                        <h3>Pasos para Pago de Servicios (ORDEN CORRECTO):</h3>
+                        <ol class="pasos-lista">
+                            <li class="paso-item">1.- INSERTAR_TARJETA</li>
+                            <li class="paso-item">2.- INGRESAR_PIN</li>
+                            <li class="paso-item">3.- SELECCIONAR_PAGO</li>
+                            <li class="paso-item">4.- SELECCIONAR_SERVICIO</li>
+                            <li class="paso-item">5.- INGRESAR_REFERENCIA</li>
+                            <li class="paso-item">6.- INGRESAR_MONTO</li>
+                            <li class="paso-item">7.- CONFIRMAR</li>
+                            <li class="paso-item">8.- ESPERAR</li>
+                            <li class="paso-item">9.- RETIRAR_TARJETA</li>
+                        </ol>
+                    </div>
+                    
+                    <p class="instruccion">Ingrese el orden de los comandos según los pasos anteriores:</p>
+                    
+                    <div class="secuencia-container">
+                        <div class="slot-palabra" id="slot-0" data-index="0">
+                            <span class="texto-slot">_______</span>
+                        </div>
+                        <div class="slot-palabra" id="slot-1" data-index="1">
+                            <span class="texto-slot">_______</span>
+                        </div>
+                        <div class="slot-palabra" id="slot-2" data-index="2">
+                            <span class="texto-slot">_______</span>
+                        </div>
+                        <div class="slot-palabra" id="slot-3" data-index="3">
+                            <span class="texto-slot">_______</span>
+                        </div>
+                        <div class="slot-palabra" id="slot-4" data-index="4">
+                            <span class="texto-slot">_______</span>
+                        </div>
+                        <div class="slot-palabra" id="slot-5" data-index="5">
+                            <span class="texto-slot">_______</span>
+                        </div>
+                        <div class="slot-palabra" id="slot-6" data-index="6">
+                            <span class="texto-slot">_______</span>
+                        </div>
+                        <div class="slot-palabra" id="slot-7" data-index="7">
+                            <span class="texto-slot">_______</span>
+                        </div>
+                        <div class="slot-palabra" id="slot-8" data-index="8">
+                            <span class="texto-slot">_______</span>
+                        </div>
+                    </div>
+                    
+                    <div class="indicador-posicion">
+                        <span>Posición actual: <span id="posicion-actual">1</span></span>
+                    </div>
+                    
+                    <button class="btn-continuar" onclick="verificarSecuencia()">Continuar</button>
+                </div>
+            </div>
+            
+            <!-- Lector de tarjeta -->
+            <div class="lector-tarjeta">
+                <div class="ranura-tarjeta">
+                    <div class="efecto-ranura"></div>
+                </div>
+                <div class="luz-indicadora"></div>
+                <p class="leyenda-tarjeta">Inserte su tarjeta</p>
+            </div>
+            
+            <!-- Teclado completo con letras y números -->
+            <div class="teclado-completo">
+                <!-- Fila de números -->
+                <div class="fila-teclado">
+                    <div class="tecla" data-tecla="1">
+                        <span class="numero">1</span>
+                    </div>
+                    <div class="tecla" data-tecla="2">
+                        <span class="numero">2</span>
+                    </div>
+                    <div class="tecla" data-tecla="3">
+                        <span class="numero">3</span>
+                    </div>
+                    <div class="tecla" data-tecla="4">
+                        <span class="numero">4</span>
+                    </div>
+                    <div class="tecla" data-tecla="5">
+                        <span class="numero">5</span>
+                    </div>
+                    <div class="tecla" data-tecla="6">
+                        <span class="numero">6</span>
+                    </div>
+                    <div class="tecla" data-tecla="7">
+                        <span class="numero">7</span>
+                    </div>
+                    <div class="tecla" data-tecla="8">
+                        <span class="numero">8</span>
+                    </div>
+                    <div class="tecla" data-tecla="9">
+                        <span class="numero">9</span>
+                    </div>
+                    <div class="tecla" data-tecla="0">
+                        <span class="numero">0</span>
+                    </div>
+                </div>
+                
+                <!-- Fila de letras QWERTY -->
+                <div class="fila-teclado">
+                    <div class="tecla" data-tecla="Q">
+                        <span class="letra">Q</span>
+                    </div>
+                    <div class="tecla" data-tecla="W">
+                        <span class="letra">W</span>
+                    </div>
+                    <div class="tecla" data-tecla="E">
+                        <span class="letra">E</span>
+                    </div>
+                    <div class="tecla" data-tecla="R">
+                        <span class="letra">R</span>
+                    </div>
+                    <div class="tecla" data-tecla="T">
+                        <span class="letra">T</span>
+                    </div>
+                    <div class="tecla" data-tecla="Y">
+                        <span class="letra">Y</span>
+                    </div>
+                    <div class="tecla" data-tecla="U">
+                        <span class="letra">U</span>
+                    </div>
+                    <div class="tecla" data-tecla="I">
+                        <span class="letra">I</span>
+                    </div>
+                    <div class="tecla" data-tecla="O">
+                        <span class="letra">O</span>
+                    </div>
+                    <div class="tecla" data-tecla="P">
+                        <span class="letra">P</span>
+                    </div>
+                </div>
+                
+                <!-- Fila de letras ASDF -->
+                <div class="fila-teclado">
+                    <div class="tecla" data-tecla="A">
+                        <span class="letra">A</span>
+                    </div>
+                    <div class="tecla" data-tecla="S">
+                        <span class="letra">S</span>
+                    </div>
+                    <div class="tecla" data-tecla="D">
+                        <span class="letra">D</span>
+                    </div>
+                    <div class="tecla" data-tecla="F">
+                        <span class="letra">F</span>
+                    </div>
+                    <div class="tecla" data-tecla="G">
+                        <span class="letra">G</span>
+                    </div>
+                    <div class="tecla" data-tecla="H">
+                        <span class="letra">H</span>
+                    </div>
+                    <div class="tecla" data-tecla="J">
+                        <span class="letra">J</span>
+                    </div>
+                    <div class="tecla" data-tecla="K">
+                        <span class="letra">K</span>
+                    </div>
+                    <div class="tecla" data-tecla="L">
+                        <span class="letra">L</span>
+                    </div>
+                </div>
+                
+                <!-- Fila de letras ZXCV y botones especiales -->
+                <div class="fila-teclado">
+                    <div class="tecla tecla-especial tecla-cancelar" data-tecla="CANCEL">
+                        <span>CANCEL</span>
+                    </div>
+                    <div class="tecla" data-tecla="Z">
+                        <span class="letra">Z</span>
+                    </div>
+                    <div class="tecla" data-tecla="X">
+                        <span class="letra">X</span>
+                    </div>
+                    <div class="tecla" data-tecla="C">
+                        <span class="letra">C</span>
+                    </div>
+                    <div class="tecla" data-tecla="V">
+                        <span class="letra">V</span>
+                    </div>
+                    <div class="tecla" data-tecla="B">
+                        <span class="letra">B</span>
+                    </div>
+                    <div class="tecla" data-tecla="N">
+                        <span class="letra">N</span>
+                    </div>
+                    <div class="tecla" data-tecla="M">
+                        <span class="letra">M</span>
+                    </div>
+                    <div class="tecla tecla-especial tecla-clear" data-tecla="CLEAR">
+                        <span>CLEAR</span>
+                    </div>
+                </div>
+                
+                <!-- Fila con teclas especiales -->
+                <div class="fila-teclado">
+                    <div class="tecla tecla-especial tecla-izquierda" data-tecla="LEFT">
+                        <span>←</span>
+                    </div>
+                    <div class="tecla tecla-especial tecla-espacio" data-tecla=" ">
+                        <span>ESPACIO</span>
+                    </div>
+                    <div class="tecla tecla-especial tecla-derecha" data-tecla="RIGHT">
+                        <span>→</span>
+                    </div>
+                    <div class="tecla tecla-especial tecla-borrar" data-tecla="BACKSPACE">
+                        <span>BORRAR</span>
+                    </div>
+                    <div class="tecla tecla-especial tecla-enter" data-tecla="ENTER">
+                        <span>ENTER</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer class="pie-cajero">
+            <div class="info-seguridad">
+                <span class="icono-seguridad">🔒</span>
+                <span>Transacción Segura</span>
+            </div>
+            <div class="marca-agua">
+                <span>TESi - Lenguajes y Autómatas II</span>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Overlay de resultados -->
+    <div class="overlay-resultado" style="display: none;">
+        <div class="mensaje-resultado">
+            <div class="contenido-mensaje">
+                <!-- Contenido dinámico -->
+            </div>
+            <button class="btn-cerrar-resultado">Aceptar</button>
+        </div>
+    </div>
+    
+    <script src="js/pago-servicio.js"></script>
+</body>
+</html>

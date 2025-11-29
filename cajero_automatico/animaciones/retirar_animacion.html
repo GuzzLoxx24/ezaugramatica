@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retirando Efectivo - PANQUESITOS JERMARCAL Bank</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/retirar.css">
+    <style>
+        /* Estilos adicionales específicos para la animación */
+        .contenido-animacion {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            text-align: center;
+            padding: 25px 15px;
+            overflow-y: auto;
+        }
+        
+        .mensaje-animacion {
+            margin-bottom: 25px;
+            flex-shrink: 0;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #2ecc71;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mensaje-animacion::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #2ecc71, #3498db, #2ecc71);
+            animation: barra-progreso 3s ease-in-out infinite;
+        }
+
+        @keyframes barra-progreso {
+            0% { transform: translateX(-100%); }
+            50% { transform: translateX(0%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .mensaje-animacion h2 {
+            color: #2c3e50;
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .mensaje-animacion p {
+            color: #5a6c7d;
+            font-size: 15px;
+            margin-bottom: 8px;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .detalles-operacion {
+            background: rgba(46, 204, 113, 0.1);
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border: 1px solid rgba(46, 204, 113, 0.2);
+        }
+
+        .detalles-operacion p {
+            color: #27ae60;
+            font-size: 13px;
+            margin: 5px 0;
+            font-weight: 600;
+        }
+        
+        .btn-finalizar {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 15px rgba(46, 204, 113, 0.4);
+            margin-top: 20px;
+            border: 2px solid #27ae60;
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-finalizar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-finalizar:hover::before {
+            left: 100%;
+        }
+        
+        .btn-finalizar:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(46, 204, 113, 0.6);
+            background: linear-gradient(135deg, #27ae60, #229954);
+        }
+        
+        .btn-finalizar:active {
+            transform: translateY(-1px);
+        }
+        
+        .icono-exito {
+            font-size: 60px;
+            color: #2ecc71;
+            margin-bottom: 20px;
+            animation: latido 2s ease-in-out infinite;
+            filter: drop-shadow(0 3px 6px rgba(46, 204, 113, 0.4));
+            flex-shrink: 0;
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        @keyframes latido {
+            0%, 100% { 
+                transform: scale(1) rotate(0deg);
+            }
+            25% { 
+                transform: scale(1.1) rotate(5deg);
+            }
+            50% { 
+                transform: scale(1.15) rotate(0deg);
+            }
+            75% { 
+                transform: scale(1.1) rotate(-5deg);
+            }
+        }
+
+        .efecto-confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #2ecc71;
+            border-radius: 50%;
+            animation: confetti 3s ease-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes confetti {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* CONTENEDOR PARA AMBAS RANURAS - CENTRADO Y ALINEADO */
+        .contenedor-ranuras {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            margin: 20px auto;
+            gap: 80px;
+            max-width: 800px;
+            width: 100%;
+            padding: 0 20px;
+        }
+
+        /* ESTILOS COMUNES PARA AMBAS RANURAS */
+        .ranura-contenedor {
+            position: relative;
+            width: 280px;
+            height: 180px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        /* TAPA SUPERIOR (SOLO VISUAL) */
+        .tapa-superior {
+            position: absolute;
+            width: 120px;
+            height: 20px;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 3px 3px 0 0;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+            z-index: 10;
+        }
+
+        .ranura-tarjeta-contenedor .tapa-superior {
+            background: linear-gradient(to bottom, #3498db, #2980b9);
+        }
+
+        .ranura-dinero-contenedor .tapa-superior {
+            background: linear-gradient(to bottom, #27ae60, #2ecc71);
+        }
+
+        .luz-dispensador {
+            position: absolute;
+            width: 130px;
+            height: 25px;
+            background: linear-gradient(90deg, transparent, rgba(46, 204, 113, 0.3), transparent);
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 3px;
+            animation: brillo 2s ease-in-out infinite;
+            z-index: 8;
+        }
+
+        .ranura-tarjeta-contenedor .luz-dispensador {
+            background: linear-gradient(90deg, transparent, rgba(52, 152, 219, 0.3), transparent);
+        }
+
+        .ranura-dinero-contenedor .luz-dispensador {
+            background: linear-gradient(90deg, transparent, rgba(46, 204, 113, 0.3), transparent);
+        }
+
+        @keyframes brillo {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.8; }
+        }
+
+        /* RANURA IZQUIERDA - TARJETA */
+        .tarjeta-animada {
+            position: absolute;
+            width: 100px;
+            height: 45px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            border-radius: 5px;
+            top: 60px; /* SALIENDO DE LA RANURA DE ABAJO */
+            left: 50%;
+            transform: translateX(-50%);
+            animation: entregar-tarjeta 2s ease-in-out forwards;
+            box-shadow: 0 3px 8px rgba(52, 152, 219, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+            z-index: 5;
+            border: 2px solid #2980b9;
+        }
+
+        .tarjeta-animada::before {
+            content: '💳';
+            letter-spacing: 3px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            font-size: 18px;
+        }
+
+        .tarjeta-animada::after {
+            content: '';
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 15px;
+            height: 15px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+        }
+
+        @keyframes entregar-tarjeta {
+            0% {
+                top: 60px; /* EMPIEZA EN LA RANURA */
+                opacity: 0;
+                transform: translateX(-50%) scale(0.8) rotate(-5deg);
+            }
+            20% {
+                top: 90px; /* SUBE */
+                opacity: 1;
+                transform: translateX(-50%) scale(1) rotate(0deg);
+            }
+            60% {
+                top: 90px; /* SE MANTIENE */
+                opacity: 1;
+                transform: translateX(-50%) scale(1) rotate(0deg);
+            }
+            80% {
+                top: 110px; /* SUBE MÁS */
+                opacity: 0.8;
+                transform: translateX(-50%) scale(0.9) rotate(2deg);
+            }
+            100% {
+                top: 130px; /* TERMINA ARRIBA */
+                opacity: 0;
+                transform: translateX(-50%) scale(0.8) rotate(5deg);
+            }
+        }
+
+        /* RANURA DERECHA - DINERO */
+        .billete-animado {
+            position: absolute;
+            width: 100px;
+            height: 45px;
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            border-radius: 5px;
+            top: 60px; /* SALIENDO DE LA RANURA DE ABAJO */
+            left: 50%;
+            transform: translateX(-50%);
+            animation: entregar-dinero 2s ease-in-out forwards;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+            z-index: 5;
+            border: 2px solid #1e8449;
+        }
+
+        .billete-animado::before {
+            content: '$ $ $';
+            letter-spacing: 3px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .billete-animado::after {
+            content: '';
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 15px;
+            height: 15px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+        }
+
+        @keyframes entregar-dinero {
+            0% {
+                top: 60px; /* EMPIEZA EN LA RANURA */
+                opacity: 0;
+                transform: translateX(-50%) scale(0.8) rotate(-5deg);
+            }
+            20% {
+                top: 90px; /* SUBE */
+                opacity: 1;
+                transform: translateX(-50%) scale(1) rotate(0deg);
+            }
+            60% {
+                top: 90px; /* SE MANTIENE */
+                opacity: 1;
+                transform: translateX(-50%) scale(1) rotate(0deg);
+            }
+            80% {
+                top: 110px; /* SUBE MÁS */
+                opacity: 0.8;
+                transform: translateX(-50%) scale(0.9) rotate(2deg);
+            }
+            100% {
+                top: 130px; /* TERMINA ARRIBA */
+                opacity: 0;
+                transform: translateX(-50%) scale(0.8) rotate(5deg);
+            }
+        }
+
+        .billete-animado:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        .billete-animado:nth-child(3) {
+            animation-delay: 0.8s;
+        }
+
+        .billete-animado:nth-child(4) {
+            animation-delay: 1.2s;
+        }
+
+        .billete-animado:nth-child(5) {
+            animation-delay: 1.6s;
+        }
+
+        /* RANURA INFERIOR (LA QUE SÍ ENTREGA) - SUBIDA MÁS ARRIBA */
+        .ranura-base {
+            position: absolute;
+            bottom: 30px; /* SUBIDA 30px MÁS ARRIBA */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .ranura-base .ranura-tarjeta {
+            opacity: 0.7; /* MÁS VISIBLE */
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4); /* MÁS DESTACADA */
+        }
+
+        .ranura-base .luz-indicadora {
+            background-color: #2ecc77;
+            animation: none;
+        }
+
+        .ranura-tarjeta-contenedor .ranura-base .luz-indicadora {
+            background-color: #3498db !important;
+            box-shadow: 0 0 15px #3498db;
+        }
+
+        .ranura-dinero-contenedor .ranura-base .luz-indicadora {
+            background-color: #2ecc71 !important;
+            box-shadow: 0 0 15px #2ecc71;
+        }
+
+        .leyenda-ranura {
+            color: #27ae60;
+            font-weight: bold;
+            margin-top: 10px;
+            font-size: 14px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .ranura-tarjeta-contenedor .leyenda-ranura {
+            color: #3498db !important;
+        }
+
+        /* TECLADO HABILITADO VISUALMENTE */
+        .teclado-completo {
+            opacity: 1;
+            pointer-events: none; /* Solo deshabilitado funcionalmente */
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .contenedor-ranuras {
+                flex-direction: column;
+                gap: 40px;
+                align-items: center;
+            }
+            
+            .ranura-contenedor {
+                width: 250px;
+                height: 160px;
+            }
+
+            .mensaje-animacion {
+                padding: 20px;
+                width: 85%;
+            }
+
+            .mensaje-animacion h2 {
+                font-size: 22px;
+            }
+
+            .mensaje-animacion p {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cajero-container">
+        <header class="cabecera-cajero">
+            <div class="logo">
+                <img src="../imagenes/logo_panquesitos.jpg" alt="PANQUESITOS JERMARCAL Bank">
+            </div>
+            <h1>PANQUESITOS JERMARCAL Bank</h1>
+            <div class="indicador-online">
+                <div class="punto-verde"></div>
+                <span>OPERANDO</span>
+            </div>
+        </header>
+        
+        <main class="cuerpo-cajero">
+            <!-- Pantalla BLANCA - MISMO TAMAÑO EXACTO CON SCROLL -->
+            <div class="pantalla">
+                <div class="contenido-animacion">
+                    <div class="icono-exito">✅</div>
+                    
+                    <div class="mensaje-animacion">
+                        <h2>RETIRO EXITOSO</h2>
+                        <p>Su transacción ha sido procesada correctamente</p>
+                        <p>Retire su tarjeta y efectivo</p>
+                        
+                        <div class="detalles-operacion">
+                            <p>✓ Transacción completada</p>
+                            <p>✓ Fondos entregados</p>
+                            <p>✓ Comprobante disponible</p>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-finalizar" onclick="finalizarRetiro()">Finalizar Operación</button>
+                </div>
+            </div>
+            
+            <!-- CONTENEDOR CON AMBAS RANURAS - PERFECTAMENTE CENTRADAS -->
+            <div class="contenedor-ranuras">
+                <!-- RANURA IZQUIERDA - TARJETA -->
+                <div class="ranura-contenedor ranura-tarjeta-contenedor">
+                    <!-- TAPA SUPERIOR (SOLO VISUAL) -->
+                    <div class="tapa-superior"></div>
+                    <div class="luz-dispensador"></div>
+                    
+                    <!-- Tarjeta animada - SALE DE LA RANURA DE ABAJO -->
+                    <div class="tarjeta-animada"></div>
+                    
+                    <!-- RANURA INFERIOR (LA QUE SÍ ENTREGA) -->
+                    <div class="ranura-base">
+                        <div class="ranura-tarjeta">
+                            <div class="efecto-ranura"></div>
+                        </div>
+                        <div class="luz-indicadora"></div>
+                        <p class="leyenda-ranura">✓ Retire su tarjeta</p>
+                    </div>
+                </div>
+                
+                <!-- RANURA DERECHA - DINERO -->
+                <div class="ranura-contenedor ranura-dinero-contenedor">
+                    <!-- TAPA SUPERIOR (SOLO VISUAL) -->
+                    <div class="tapa-superior"></div>
+                    <div class="luz-dispensador"></div>
+                    
+                    <!-- Billetes animados - SALEN DE LA RANURA DE ABAJO -->
+                    <div class="billete-animado"></div>
+                    <div class="billete-animado"></div>
+                    <div class="billete-animado"></div>
+                    <div class="billete-animado"></div>
+                    <div class="billete-animado"></div>
+                    
+                    <!-- RANURA INFERIOR (LA QUE SÍ ENTREGA) -->
+                    <div class="ranura-base">
+                        <div class="ranura-tarjeta">
+                            <div class="efecto-ranura"></div>
+                        </div>
+                        <div class="luz-indicadora"></div>
+                        <p class="leyenda-ranura">✓ Retire su efectivo</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- TECLADO COMPLETO (habilitado visualmente) -->
+            <div class="teclado-completo">
+                <!-- Fila de números -->
+                <div class="fila-teclado">
+                    <div class="tecla" data-tecla="1">
+                        <span class="numero">1</span>
+                    </div>
+                    <div class="tecla" data-tecla="2">
+                        <span class="numero">2</span>
+                    </div>
+                    <div class="tecla" data-tecla="3">
+                        <span class="numero">3</span>
+                    </div>
+                    <div class="tecla" data-tecla="4">
+                        <span class="numero">4</span>
+                    </div>
+                    <div class="tecla" data-tecla="5">
+                        <span class="numero">5</span>
+                    </div>
+                    <div class="tecla" data-tecla="6">
+                        <span class="numero">6</span>
+                    </div>
+                    <div class="tecla" data-tecla="7">
+                        <span class="numero">7</span>
+                    </div>
+                    <div class="tecla" data-tecla="8">
+                        <span class="numero">8</span>
+                    </div>
+                    <div class="tecla" data-tecla="9">
+                        <span class="numero">9</span>
+                    </div>
+                    <div class="tecla" data-tecla="0">
+                        <span class="numero">0</span>
+                    </div>
+                </div>
+                
+                <!-- Fila de letras QWERTY -->
+                <div class="fila-teclado">
+                    <div class="tecla" data-tecla="Q">
+                        <span class="letra">Q</span>
+                    </div>
+                    <div class="tecla" data-tecla="W">
+                        <span class="letra">W</span>
+                    </div>
+                    <div class="tecla" data-tecla="E">
+                        <span class="letra">E</span>
+                    </div>
+                    <div class="tecla" data-tecla="R">
+                        <span class="letra">R</span>
+                    </div>
+                    <div class="tecla" data-tecla="T">
+                        <span class="letra">T</span>
+                    </div>
+                    <div class="tecla" data-tecla="Y">
+                        <span class="letra">Y</span>
+                    </div>
+                    <div class="tecla" data-tecla="U">
+                        <span class="letra">U</span>
+                    </div>
+                    <div class="tecla" data-tecla="I">
+                        <span class="letra">I</span>
+                    </div>
+                    <div class="tecla" data-tecla="O">
+                        <span class="letra">O</span>
+                    </div>
+                    <div class="tecla" data-tecla="P">
+                        <span class="letra">P</span>
+                    </div>
+                </div>
+                
+                <!-- Fila de letras ASDF -->
+                <div class="fila-teclado">
+                    <div class="tecla" data-tecla="A">
+                        <span class="letra">A</span>
+                    </div>
+                    <div class="tecla" data-tecla="S">
+                        <span class="letra">S</span>
+                    </div>
+                    <div class="tecla" data-tecla="D">
+                        <span class="letra">D</span>
+                    </div>
+                    <div class="tecla" data-tecla="F">
+                        <span class="letra">F</span>
+                    </div>
+                    <div class="tecla" data-tecla="G">
+                        <span class="letra">G</span>
+                    </div>
+                    <div class="tecla" data-tecla="H">
+                        <span class="letra">H</span>
+                    </div>
+                    <div class="tecla" data-tecla="J">
+                        <span class="letra">J</span>
+                    </div>
+                    <div class="tecla" data-tecla="K">
+                        <span class="letra">K</span>
+                    </div>
+                    <div class="tecla" data-tecla="L">
+                        <span class="letra">L</span>
+                    </div>
+                </div>
+                
+                <!-- Fila de letras ZXCV y botones especiales -->
+                <div class="fila-teclado">
+                    <div class="tecla tecla-especial tecla-cancelar" data-tecla="CANCEL">
+                        <span>CANCEL</span>
+                    </div>
+                    <div class="tecla" data-tecla="Z">
+                        <span class="letra">Z</span>
+                    </div>
+                    <div class="tecla" data-tecla="X">
+                        <span class="letra">X</span>
+                    </div>
+                    <div class="tecla" data-tecla="C">
+                        <span class="letra">C</span>
+                    </div>
+                    <div class="tecla" data-tecla="V">
+                        <span class="letra">V</span>
+                    </div>
+                    <div class="tecla" data-tecla="B">
+                        <span class="letra">B</span>
+                    </div>
+                    <div class="tecla" data-tecla="N">
+                        <span class="letra">N</span>
+                    </div>
+                    <div class="tecla" data-tecla="M">
+                        <span class="letra">M</span>
+                    </div>
+                    <div class="tecla tecla-especial tecla-clear" data-tecla="CLEAR">
+                        <span>CLEAR</span>
+                    </div>
+                </div>
+                
+                <!-- Fila con teclas especiales -->
+                <div class="fila-teclado">
+                    <div class="tecla tecla-especial tecla-izquierda" data-tecla="LEFT">
+                        <span>←</span>
+                    </div>
+                    <div class="tecla tecla-especial tecla-espacio" data-tecla=" ">
+                        <span>ESPACIO</span>
+                    </div>
+                    <div class="tecla tecla-especial tecla-derecha" data-tecla="RIGHT">
+                        <span>→</span>
+                    </div>
+                    <div class="tecla tecla-especial tecla-borrar" data-tecla="BACKSPACE">
+                        <span>BORRAR</span>
+                    </div>
+                    <div class="tecla tecla-especial tecla-enter" data-tecla="ENTER">
+                        <span>ENTER</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer class="pie-cajero">
+            <div class="info-seguridad">
+                <span class="icono-seguridad">💰</span>
+                <span>Efectivo Entregado</span>
+            </div>
+            <div class="marca-agua">
+                <span>TESi - Lenguajes y Autómatas II</span>
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        function finalizarRetiro() {
+            // Redirigir de vuelta al menú principal
+            window.location.href = '../index.html';
+        }
+        
+        // Repetir animaciones cada 7 segundos
+        setInterval(() => {
+            // Reiniciar animación de tarjeta
+            const tarjeta = document.querySelector('.tarjeta-animada');
+            tarjeta.style.animation = 'none';
+            setTimeout(() => {
+                tarjeta.style.animation = '';
+            }, 10);
+
+            // Reiniciar animación de billetes
+            const billetes = document.querySelectorAll('.billete-animado');
+            billetes.forEach(billete => {
+                billete.style.animation = 'none';
+                setTimeout(() => {
+                    billete.style.animation = '';
+                }, 10);
+            });
+        }, 7000);
+    </script>
+</body>
+</html>

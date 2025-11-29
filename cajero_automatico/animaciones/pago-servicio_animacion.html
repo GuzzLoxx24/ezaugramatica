@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pago de Servicios - PANQUESITOS JERMARCAL Bank</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/retirar.css">
+    <style>
+        /* Estilos adicionales específicos para la animación de pago de servicios */
+        .contenido-animacion {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            text-align: center;
+            padding: 25px 15px;
+            overflow-y: auto;
+        }
+        
+        .mensaje-animacion {
+            margin-bottom: 25px;
+            flex-shrink: 0;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #3498db;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mensaje-animacion::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #3498db, #2ecc71, #3498db);
+            animation: barra-progreso 3s ease-in-out infinite;
+        }
+
+        @keyframes barra-progreso {
+            0% { transform: translateX(-100%); }
+            50% { transform: translateX(0%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .mensaje-animacion h2 {
+            color: #2c3e50;
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .mensaje-animacion p {
+            color: #5a6c7d;
+            font-size: 15px;
+            margin-bottom: 8px;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .detalles-operacion {
+            background: rgba(52, 152, 219, 0.1);
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border: 1px solid rgba(52, 152, 219, 0.2);
+        }
+
+        .detalles-operacion p {
+            color: #3498db;
+            font-size: 13px;
+            margin: 5px 0;
+            font-weight: 600;
+        }
+        
+        .btn-finalizar {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 15px rgba(52, 152, 219, 0.4);
+            margin-top: 20px;
+            border: 2px solid #2980b9;
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-finalizar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-finalizar:hover::before {
+            left: 100%;
+        }
+        
+        .btn-finalizar:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.6);
+            background: linear-gradient(135deg, #2980b9, #1f618d);
+        }
+        
+        .btn-finalizar:active {
+            transform: translateY(-1px);
+        }
+        
+        .icono-exito {
+            font-size: 60px;
+            color: #3498db;
+            margin-bottom: 20px;
+            animation: latido 2s ease-in-out infinite;
+            filter: drop-shadow(0 3px 6px rgba(52, 152, 219, 0.4));
+            flex-shrink: 0;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        @keyframes latido {
+            0%, 100% { 
+                transform: scale(1) rotate(0deg);
+            }
+            25% { 
+                transform: scale(1.1) rotate(5deg);
+            }
+            50% { 
+                transform: scale(1.15) rotate(0deg);
+            }
+            75% { 
+                transform: scale(1.1) rotate(-5deg);
+            }
+        }
+
+        /* CONTENEDOR PARA AMBAS RANURAS - CENTRADO Y ALINEADO COMO EN RETIRAR */
+        .contenedor-ranuras {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            margin: 20px auto;
+            gap: 80px;
+            max-width: 800px;
+            width: 100%;
+            padding: 0 20px;
+        }
+
+        /* ESTILOS COMUNES PARA AMBAS RANURAS */
+        .ranura-contenedor {
+            position: relative;
+            width: 280px;
+            height: 180px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        /* TAPA SUPERIOR (SOLO VISUAL) */
+        .tapa-superior {
+            position: absolute;
+            width: 120px;
+            height: 20px;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 3px 3px 0 0;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+            z-index: 10;
+        }
+
+        .ranura-tarjeta-contenedor .tapa-superior {
+            background: linear-gradient(to bottom, #3498db, #2980b9);
+        }
+
+        .ranura-deposito-contenedor .tapa-superior {
+            background: linear-gradient(to bottom, #27ae60, #2ecc71);
+        }
+
+        .luz-dispensador {
+            position: absolute;
+            width: 130px;
+            height: 25px;
+            background: linear-gradient(90deg, transparent, rgba(46, 204, 113, 0.3), transparent);
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 3px;
+            animation: brillo 2s ease-in-out infinite;
+            z-index: 8;
+        }
+
+        .ranura-tarjeta-contenedor .luz-dispensador {
+            background: linear-gradient(90deg, transparent, rgba(52, 152, 219, 0.3), transparent);
+        }
+
+        .ranura-deposito-contenedor .luz-dispensador {
+            background: linear-gradient(90deg, transparent, rgba(46, 204, 113, 0.3), transparent);
+        }
+
+        @keyframes brillo {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.8; }
+        }
+
+        /* ANIMACIÓN DE TARJETA (IGUAL QUE EN RETIRAR) */
+        .tarjeta-animada {
+            position: absolute;
+            width: 60px;
+            height: 40px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            border-radius: 5px;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: expulsar-tarjeta 3s ease-in-out forwards;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+            z-index: 12;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 8px;
+            border: 1px solid #2980b9;
+        }
+
+        .tarjeta-animada::before {
+            content: '💳';
+            font-size: 16px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        @keyframes expulsar-tarjeta {
+            0% {
+                top: 60px;
+                opacity: 0;
+            }
+            20% {
+                top: 50px;
+                opacity: 1;
+            }
+            40% {
+                top: 40px;
+                opacity: 1;
+            }
+            60% {
+                top: 30px;
+                opacity: 1;
+            }
+            80% {
+                top: 20px;
+                opacity: 0.8;
+            }
+            100% {
+                top: 10px;
+                opacity: 0;
+            }
+        }
+
+        /* RANURA IZQUIERDA - TARJETA (IGUAL QUE EN RETIRAR) */
+        .ranura-tarjeta {
+            position: relative;
+            width: 70px;
+            height: 8px;
+            background: linear-gradient(to bottom, #2c3e50, #34495e);
+            border-radius: 4px;
+            margin-bottom: 8px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+
+        .efecto-ranura {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: efecto-brillo 2s ease-in-out infinite;
+        }
+
+        @keyframes efecto-brillo {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .luz-indicadora {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background-color: #3498db;
+            margin-bottom: 5px;
+            box-shadow: 0 0 10px #3498db;
+            animation: parpadeo-azul 1s ease-in-out infinite;
+        }
+
+        @keyframes parpadeo-azul {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        /* RANURA DERECHA - DEPÓSITO CON MANO */
+        .mano-depositando {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            top: 130px; /* POSICIÓN INICIAL MÁS ABAJO */
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 15;
+            animation: depositar-mano 4s ease-in-out forwards;
+        }
+
+        .mano {
+            position: absolute;
+            width: 40px;
+            height: 60px;
+            background: linear-gradient(135deg, #f5c6aa, #e8b89b);
+            border-radius: 20px 20px 10px 10px;
+            top: 0;
+            left: 20px;
+            transform-origin: bottom center;
+            animation: mover-mano 4s ease-in-out forwards;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+        }
+
+        .dedo-pulgar {
+            position: absolute;
+            width: 15px;
+            height: 25px;
+            background: linear-gradient(135deg, #f5c6aa, #e8b89b);
+            border-radius: 10px 10px 5px 5px;
+            top: 5px;
+            left: 5px;
+            transform: rotate(-30deg);
+            transform-origin: bottom right;
+        }
+
+        .billete-mano {
+            position: absolute;
+            width: 60px;
+            height: 30px;
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            border-radius: 3px;
+            top: 20px;
+            left: 10px;
+            z-index: 5;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 10px;
+            border: 1px solid #1e8449;
+            animation: mover-billete-mano 4s ease-in-out forwards;
+        }
+
+        .billete-mano::before {
+            content: '$ $ $';
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        @keyframes depositar-mano {
+            0% {
+                top: 130px; /* EMPIEZA ARRIBA */
+                opacity: 0;
+            }
+            20% {
+                top: 100px; /* BAJA HACIA LA RANURA */
+                opacity: 1;
+            }
+            60% {
+                top: 100px; /* SE MANTIENE EN LA RANURA */
+                opacity: 1;
+            }
+            80% {
+                top: 110px; /* SUBE UN POCO */
+                opacity: 0.8;
+            }
+            100% {
+                top: 130px; /* TERMINA ARRIBA */
+                opacity: 0;
+            }
+        }
+
+        @keyframes mover-mano {
+            0%, 60% {
+                transform: rotate(0deg);
+            }
+            70% {
+                transform: rotate(-10deg);
+            }
+            80% {
+                transform: rotate(0deg);
+            }
+            90% {
+                transform: rotate(5deg);
+            }
+            100% {
+                transform: rotate(0deg);
+            }
+        }
+
+        @keyframes mover-billete-mano {
+            0%, 50% {
+                transform: translateX(0) translateY(0);
+            }
+            60% {
+                transform: translateX(-2px) translateY(5px);
+            }
+            70% {
+                transform: translateX(0) translateY(10px);
+            }
+            80% {
+                transform: translateX(2px) translateY(15px);
+            }
+            90%, 100% {
+                transform: translateX(0) translateY(20px);
+                opacity: 0;
+            }
+        }
+
+        /* ANIMACIÓN DEL BILLETE SIENDO ABSORBIDO DESDE LA RANURA INFERIOR */
+        .billete-absorbido {
+            position: absolute;
+            width: 60px;
+            height: 30px;
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            border-radius: 3px;
+            top: 60px; /* EMPIEZA EN LA RANURA INFERIOR */
+            left: 50%;
+            transform: translateX(-50%);
+            animation: absorber-billete 2s ease-in-out forwards;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 10px;
+            border: 1px solid #1e8449;
+            z-index: 10;
+            opacity: 0;
+        }
+
+        .billete-absorbido::before {
+            content: '$ $ $';
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .billete-absorbido:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .billete-absorbido:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        .billete-absorbido:nth-child(4) {
+            animation-delay: 1.5s;
+        }
+
+        .billete-absorbido:nth-child(5) {
+            animation-delay: 2s;
+        }
+
+        @keyframes absorber-billete {
+            0% {
+                top: 60px; /* EN LA RANURA */
+                opacity: 1;
+                transform: translateX(-50%) scale(1);
+            }
+            30% {
+                top: 50px; /* SUBE UN POCO */
+                opacity: 1;
+                transform: translateX(-50%) scale(0.9);
+            }
+            60% {
+                top: 40px; /* SIGUE SUBIENDO */
+                opacity: 0.8;
+                transform: translateX(-50%) scale(0.8);
+            }
+            100% {
+                top: 30px; /* TERMINA ARRIBA */
+                opacity: 0;
+                transform: translateX(-50%) scale(0.7);
+            }
+        }
+
+        /* RANURA INFERIOR (LA QUE ABSORBE) - MISMA POSICIÓN QUE EN RETIRAR */
+        .ranura-base {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .ranura-base .ranura-tarjeta {
+            opacity: 0.7;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        }
+
+        .ranura-base .luz-indicadora {
+            background-color: #2ecc77;
+            animation: none;
+        }
+
+        .ranura-tarjeta-contenedor .ranura-base .luz-indicadora {
+            background-color: #3498db !important;
+            box-shadow: 0 0 15px #3498db;
+        }
+
+        .ranura-deposito-contenedor .ranura-base .luz-indicadora {
+            background-color: #2ecc71 !important;
+            box-shadow: 0 0 15px #2ecc71;
+            animation: parpadeo-verde 1s ease-in-out infinite;
+        }
+
+        @keyframes parpadeo-verde {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        .leyenda-ranura {
+            color: #27ae60;
+            font-weight: bold;
+            margin-top: 10px;
+            font-size: 14px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .ranura-tarjeta-contenedor .leyenda-ranura {
+            color: #3498db !important;
+        }
+
+        .ranura-deposito-contenedor .leyenda-ranura {
+            color: #2ecc71 !important;
+        }
+
+        /* TECLADO HABILITADO VISUALMENTE */
+        .teclado-completo {
+            opacity: 1;
+            pointer-events: none;
+        }
+
+        /* NUEVOS ESTILOS PARA ANIMACIÓN DE SERVICIOS */
+        .servicios-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 400px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .servicios-lista {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            gap: 10px;
+            width: 100%;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .servicio-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #e9ecef;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            flex: 1;
+            text-align: center;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            z-index: 5;
+        }
+
+        .servicio-item.seleccionado {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border-color: #2980b9;
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.4);
+            animation: brillo-servicio 0.3s ease-in-out 2;
+        }
+
+        @keyframes brillo-servicio {
+            0%, 100% { box-shadow: 0 4px 10px rgba(52, 152, 219, 0.4); }
+            50% { box-shadow: 0 4px 15px rgba(52, 152, 219, 0.8); }
+        }
+
+        .servicio-item h3 {
+            font-size: 14px;
+            margin: 0 0 5px 0;
+            font-weight: 600;
+        }
+
+        .servicio-item p {
+            font-size: 11px;
+            margin: 0;
+            opacity: 0.8;
+        }
+
+        .mano-seleccionadora {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            z-index: 20;
+            animation: seleccionar-servicio 4s ease-in-out forwards;
+        }
+
+        .mano-seleccionadora .mano {
+            position: absolute;
+            width: 25px;
+            height: 35px;
+            background: linear-gradient(135deg, #f5c6aa, #e8b89b);
+            border-radius: 12px 12px 6px 6px;
+            top: 0;
+            left: 7px;
+            transform-origin: bottom center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .mano-seleccionadora .dedo-pulgar {
+            position: absolute;
+            width: 10px;
+            height: 15px;
+            background: linear-gradient(135deg, #f5c6aa, #e8b89b);
+            border-radius: 6px 6px 3px 3px;
+            top: 3px;
+            left: 3px;
+            transform: rotate(-30deg);
+            transform-origin: bottom right;
+        }
+
+        @keyframes seleccionar-servicio {
+            0% {
+                top: -30px;
+                left: 20%;
+                opacity: 0;
+            }
+            10% {
+                top: 120px;
+                left: 20%;
+                opacity: 1;
+            }
+            15% {
+                top: 120px;
+                left: 20%;
+                transform: scale(1.2);
+            }
+            20% {
+                top: 120px;
+                left: 20%;
+                transform: scale(1);
+            }
+            25% {
+                top: 120px;
+                left: 20%;
+            }
+            30% {
+                top: 120px;
+                left: 50%;
+            }
+            35% {
+                top: 120px;
+                left: 50%;
+                transform: scale(1.2);
+            }
+            40% {
+                top: 120px;
+                left: 50%;
+                transform: scale(1);
+            }
+            45% {
+                top: 120px;
+                left: 50%;
+            }
+            50% {
+                top: 120px;
+                left: 80%;
+            }
+            55% {
+                top: 120px;
+                left: 80%;
+                transform: scale(1.2);
+            }
+            60% {
+                top: 120px;
+                left: 80%;
+                transform: scale(1);
+            }
+            65% {
+                top: 120px;
+                left: 80%;
+            }
+            70% {
+                top: 120px;
+                left: 50%;
+                transform: scale(1.2);
+            }
+            75% {
+                top: 120px;
+                left: 50%;
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                top: 120px;
+                left: 50%;
+                opacity: 1;
+            }
+        }
+
+        /* PANTALLAS DE LAS TRES ETAPAS */
+        .pantalla-servicios {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .pantalla-dinero {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            justify-content: center;
+        }
+
+        .pantalla-exito {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            justify-content: center;
+        }
+
+        /* ANIMACIÓN DE DINERO ACTIVA/INACTIVA */
+        .animacion-dinero-activa .mano-depositando,
+        .animacion-dinero-activa .billete-absorbido {
+            animation-play-state: running;
+        }
+
+        .animacion-dinero-inactiva .mano-depositando,
+        .animacion-dinero-inactiva .billete-absorbido {
+            animation-play-state: paused;
+        }
+
+        /* ANIMACIÓN DE TARJETA ACTIVA/INACTIVA */
+        .animacion-tarjeta-activa .tarjeta-animada {
+            animation-play-state: running;
+        }
+
+        .animacion-tarjeta-inactiva .tarjeta-animada {
+            animation-play-state: paused;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .contenedor-ranuras {
+                flex-direction: column;
+                gap: 40px;
+                align-items: center;
+            }
+            
+            .ranura-contenedor {
+                width: 250px;
+                height: 160px;
+            }
+
+            .mensaje-animacion {
+                padding: 20px;
+                width: 85%;
+            }
+
+            .mensaje-animacion h2 {
+                font-size: 22px;
+            }
+
+            .mensaje-animacion p {
+                font-size: 14px;
+            }
+
+            .servicios-lista {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .servicio-item {
+                min-height: 60px;
+            }
+
+            @keyframes seleccionar-servicio {
+                0% {
+                    top: -30px;
+                    left: 50%;
+                    opacity: 0;
+                }
+                10% {
+                    top: 100px;
+                    left: 50%;
+                    opacity: 1;
+                }
+                15% {
+                    top: 100px;
+                    left: 50%;
+                    transform: scale(1.2);
+                }
+                20% {
+                    top: 100px;
+                    left: 50%;
+                    transform: scale(1);
+                }
+                25% {
+                    top: 100px;
+                    left: 50%;
+                }
+                30% {
+                    top: 150px;
+                    left: 50%;
+                }
+                35% {
+                    top: 150px;
+                    left: 50%;
+                    transform: scale(1.2);
+                }
+                40% {
+                    top: 150px;
+                    left: 50%;
+                    transform: scale(1);
+                }
+                45% {
+                    top: 150px;
+                    left: 50%;
+                }
+                50% {
+                    top: 200px;
+                    left: 50%;
+                }
+                55% {
+                    top: 200px;
+                    left: 50%;
+                    transform: scale(1.2);
+                }
+                60% {
+                    top: 200px;
+                    left: 50%;
+                    transform: scale(1);
+                }
+                65% {
+                    top: 200px;
+                    left: 50%;
+                }
+                70% {
+                    top: 150px;
+                    left: 50%;
+                    transform: scale(1.2);
+                }
+                75% {
+                    top: 150px;
+                    left: 50%;
+                    transform: scale(1);
+                    opacity: 1;
+                }
+                100% {
+                    top: 150px;
+                    left: 50%;
+                    opacity: 1;
+                }
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cajero-container animacion-dinero-inactiva animacion-tarjeta-inactiva" id="cajero-container">
+        <header class="cabecera-cajero">
+            <div class="logo">
+                <img src="../imagenes/logo_panquesitos.jpg" alt="PANQUESITOS JERMARCAL Bank">
+            </div>
+            <h1>PANQUESITOS JERMARCAL Bank</h1>
+            <div class="indicador-online">
+                <div class="punto-verde"></div>
+                <span>OPERANDO</span>
+            </div>
+        </header>
+        
+        <main class="cuerpo-cajero">
+            <!-- Pantalla BLANCA - MISMO TAMAÑO EXACTO CON SCROLL -->
+            <div class="pantalla">
+                <div class="contenido-animacion">
+                    <!-- ETAPA 1: Pantalla de selección de servicios -->
+                    <div class="pantalla-servicios" id="pantalla-servicios">
+                        <div class="icono-exito">💳</div>
+                        
+                        <!-- Contenedor de servicios -->
+                        <div class="servicios-container">
+                            <div class="mensaje-animacion">
+                                <h2>SELECCIONE UN SERVICIO</h2>
+                                <p>Elija el servicio que desea pagar</p>
+                            </div>
+                            
+                            <div class="servicios-lista">
+                                <div class="servicio-item" id="servicio-1">
+                                    <h3>PAGO LUZ</h3>
+                                    <p>CFE</p>
+                                </div>
+                                <div class="servicio-item" id="servicio-2">
+                                    <h3>PAGO AGUA</h3>
+                                    <p>Sistema Municipal</p>
+                                </div>
+                                <div class="servicio-item" id="servicio-3">
+                                    <h3>PAGO INTERNET</h3>
+                                    <p>Telmex</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Mano seleccionadora - POSICIONADA CORRECTAMENTE SOBRE LOS SERVICIOS -->
+                            <div class="mano-seleccionadora">
+                                <div class="mano">
+                                    <div class="dedo-pulgar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- ETAPA 2: Pantalla de ingreso de dinero -->
+                    <div class="pantalla-dinero" id="pantalla-dinero">
+                        <div class="icono-exito">💰</div>
+                        
+                        <div class="mensaje-animacion">
+                            <h2>INGRESE EL DINERO</h2>
+                            <p>Por favor, inserte el efectivo en la ranura</p>
+                            <p>El sistema procesará su pago automáticamente</p>
+                        </div>
+                    </div>
+                    
+                    <!-- ETAPA 3: Pantalla de éxito -->
+                    <div class="pantalla-exito" id="pantalla-exito">
+                        <div class="icono-exito">✅</div>
+                        
+                        <div class="mensaje-animacion">
+                            <h2>OPERACIÓN EXITOSA</h2>
+                            <p>Su pago de servicio ha sido procesado correctamente</p>
+                            <p>El monto ha sido debitado de su cuenta</p>
+                            
+                            <div class="detalles-operacion">
+                                <p>✓ Transacción completada</p>
+                                <p>✓ Pago realizado</p>
+                                <p>✓ Saldo actualizado</p>
+                            </div>
+                        </div>
+                        
+                        <button class="btn-finalizar" onclick="finalizarPago()">Finalizar Operación</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CONTENEDOR CON AMBAS RANURAS - PERFECTAMENTE CENTRADAS COMO EN RETIRAR -->
+            <div class="contenedor-ranuras">
+                <!-- RANURA IZQUIERDA - TARJETA (IGUAL QUE EN RETIRAR) -->
+                <div class="ranura-contenedor ranura-tarjeta-contenedor">
+                    <!-- TAPA SUPERIOR (SOLO VISUAL) -->
+                    <div class="tapa-superior"></div>
+                    <div class="luz-dispensador"></div>
+                    
+                    <!-- Tarjeta animada - SALE DE LA RANURA DE ABAJO -->
+                    <div class="tarjeta-animada"></div>
+                    
+                    <!-- RANURA INFERIOR (LA QUE SÍ ENTREGA) -->
+                    <div class="ranura-base">
+                        <div class="ranura-tarjeta">
+                            <div class="efecto-ranura"></div>
+                        </div>
+                        <div class="luz-indicadora"></div>
+                        <p class="leyenda-ranura">✓ Retire su tarjeta</p>
+                    </div>
+                </div>
+                
+                <!-- RANURA DERECHA - DEPÓSITO -->
+                <div class="ranura-contenedor ranura-deposito-contenedor">
+                    <!-- TAPA SUPERIOR (SOLO VISUAL) -->
+                    <div class="tapa-superior"></div>
+                    <div class="luz-dispensador"></div>
+                    
+                    <!-- Mano depositando en la ranura inferior -->
+                    <div class="mano-depositando">
+                        <div class="mano">
+                            <div class="dedo-pulgar"></div>
+                            <div class="billete-mano"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Billetes siendo absorbidos desde la ranura inferior -->
+                    <div class="billete-absorbido"></div>
+                    <div class="billete-absorbido"></div>
+                    <div class="billete-absorbido"></div>
+                    <div class="billete-absorbido"></div>
+                    <div class="billete-absorbido"></div>
+                    
+                    <!-- RANURA INFERIOR (LA QUE ABSORBE) -->
+                    <div class="ranura-base">
+                        <div class="ranura-tarjeta">
+                            <div class="efecto-ranura"></div>
+                        </div>
+                        <div class="luz-indicadora"></div>
+                        <p class="leyenda-ranura">✓ Pago recibido</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- TECLADO COMPLETO (habilitado visualmente) -->
+            <div class="teclado-completo">
+                <!-- Fila de números -->
+                <div class="fila-teclado">
+                    <div class="tecla" data-tecla="1">
+                        <span class="numero">1</span>
+                    </div>
+                    <div class="tecla" data-tecla="2">
+                        <span class="numero">2</span>
+                    </div>
+                    <div class="tecla" data-tecla="3">
+                        <span class="numero">3</span>
+                    </div>
+                    <div class="tecla" data-tecla="4">
+                        <span class="numero">4</span>
+                    </div>
+                    <div class="tecla" data-tecla="5">
+                        <span class="numero">5</span>
+                    </div>
+                    <div class="tecla" data-tecla="6">
+                        <span class="numero">6</span>
+                    </div>
+                    <div class="tecla" data-tecla="7">
+                        <span class="numero">7</span>
+                    </div>
+                    <div class="tecla" data-tecla="8">
+                        <span class="numero">8</span>
+                    </div>
+                    <div class="tecla" data-tecla="9">
+                        <span class="numero">9</span>
+                    </div>
+                    <div class="tecla" data-tecla="0">
+                        <span class="numero">0</span>
+                    </div>
+                </div>
+                
+                <!-- Fila de letras QWERTY -->
+                <div class="fila-teclado">
+                    <div class="tecla" data-tecla="Q">
+                        <span class="letra">Q</span>
+                    </div>
+                    <div class="tecla" data-tecla="W">
+                        <span class="letra">W</span>
+                    </div>
+                    <div class="tecla" data-tecla="E">
+                        <span class="letra">E</span>
+                    </div>
+                    <div class="tecla" data-tecla="R">
+                        <span class="letra">R</span>
+                    </div>
+                    <div class="tecla" data-tecla="T">
+                        <span class="letra">T</span>
+                    </div>
+                    <div class="tecla" data-tecla="Y">
+                        <span class="letra">Y</span>
+                    </div>
+                    <div class="tecla" data-tecla="U">
+                        <span class="letra">U</span>
+                    </div>
+                    <div class="tecla" data-tecla="I">
+                        <span class="letra">I</span>
+                    </div>
+                    <div class="tecla" data-tecla="O">
+                        <span class="letra">O</span>
+                    </div>
+                    <div class="tecla" data-tecla="P">
+                        <span class="letra">P</span>
+                    </div>
+                </div>
+                
+                <!-- Fila de letras ASDF -->
+                <div class="fila-teclado">
+                    <div class="tecla" data-tecla="A">
+                        <span class="letra">A</span>
+                    </div>
+                    <div class="tecla" data-tecla="S">
+                        <span class="letra">S</span>
+                    </div>
+                    <div class="tecla" data-tecla="D">
+                        <span class="letra">D</span>
+                    </div>
+                    <div class="tecla" data-tecla="F">
+                        <span class="letra">F</span>
+                    </div>
+                    <div class="tecla" data-tecla="G">
+                        <span class="letra">G</span>
+                    </div>
+                    <div class="tecla" data-tecla="H">
+                        <span class="letra">H</span>
+                    </div>
+                    <div class="tecla" data-tecla="J">
+                        <span class="letra">J</span>
+                    </div>
+                    <div class="tecla" data-tecla="K">
+                        <span class="letra">K</span>
+                    </div>
+                    <div class="tecla" data-tecla="L">
+                        <span class="letra">L</span>
+                    </div>
+                </div>
+                
+                <!-- Fila de letras ZXCV y botones especiales -->
+                <div class="fila-teclado">
+                    <div class="tecla tecla-especial tecla-cancelar" data-tecla="CANCEL">
+                        <span>CANCEL</span>
+                    </div>
+                    <div class="tecla" data-tecla="Z">
+                        <span class="letra">Z</span>
+                    </div>
+                    <div class="tecla" data-tecla="X">
+                        <span class="letra">X</span>
+                    </div>
+                    <div class="tecla" data-tecla="C">
+                        <span class="letra">C</span>
+                    </div>
+                    <div class="tecla" data-tecla="V">
+                        <span class="letra">V</span>
+                    </div>
+                    <div class="tecla" data-tecla="B">
+                        <span class="letra">B</span>
+                    </div>
+                    <div class="tecla" data-tecla="N">
+                        <span class="letra">N</span>
+                    </div>
+                    <div class="tecla" data-tecla="M">
+                        <span class="letra">M</span>
+                    </div>
+                    <div class="tecla tecla-especial tecla-clear" data-tecla="CLEAR">
+                        <span>CLEAR</span>
+                    </div>
+                </div>
+                
+                <!-- Fila con teclas especiales -->
+                <div class="fila-teclado">
+                    <div class="tecla tecla-especial tecla-izquierda" data-tecla="LEFT">
+                        <span>←</span>
+                    </div>
+                    <div class="tecla tecla-especial tecla-espacio" data-tecla=" ">
+                        <span>ESPACIO</span>
+                    </div>
+                    <div class="tecla tecla-especial tecla-derecha" data-tecla="RIGHT">
+                        <span>→</span>
+                    </div>
+                    <div class="tecla tecla-especial tecla-borrar" data-tecla="BACKSPACE">
+                        <span>BORRAR</span>
+                    </div>
+                    <div class="tecla tecla-especial tecla-enter" data-tecla="ENTER">
+                        <span>ENTER</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer class="pie-cajero">
+            <div class="info-seguridad">
+                <span class="icono-seguridad">💳</span>
+                <span>Pago de Servicio Realizado</span>
+            </div>
+            <div class="marca-agua">
+                <span>TESi - Lenguajes y Autómatas II</span>
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        function finalizarPago() {
+            // Redirigir de vuelta al menú principal
+            window.location.href = '../index.html';
+        }
+        
+        // Iniciar animación de selección de servicio
+        document.addEventListener('DOMContentLoaded', function() {
+            // ETAPA 1: Selección de servicio (más rápida)
+            setTimeout(() => {
+                document.getElementById('servicio-1').classList.add('seleccionado');
+            }, 1000);
+            
+            setTimeout(() => {
+                document.getElementById('servicio-1').classList.remove('seleccionado');
+                document.getElementById('servicio-2').classList.add('seleccionado');
+            }, 1500);
+            
+            setTimeout(() => {
+                document.getElementById('servicio-2').classList.remove('seleccionado');
+                document.getElementById('servicio-3').classList.add('seleccionado');
+            }, 2000);
+            
+            setTimeout(() => {
+                document.getElementById('servicio-3').classList.remove('seleccionado');
+                document.getElementById('servicio-2').classList.add('seleccionado');
+            }, 2500);
+            
+            // Después de 4 segundos, cambiar a ETAPA 2: Ingreso de dinero
+            setTimeout(function() {
+                // Ocultar pantalla de servicios y mostrar pantalla de dinero
+                document.getElementById('pantalla-servicios').style.display = 'none';
+                document.getElementById('pantalla-dinero').style.display = 'flex';
+                
+                // Activar animación del dinero
+                document.getElementById('cajero-container').classList.remove('animacion-dinero-inactiva');
+                document.getElementById('cajero-container').classList.add('animacion-dinero-activa');
+                
+                // Después de 5 segundos, cambiar a ETAPA 3: Operación exitosa
+                setTimeout(function() {
+                    // Ocultar pantalla de dinero y mostrar pantalla de éxito
+                    document.getElementById('pantalla-dinero').style.display = 'none';
+                    document.getElementById('pantalla-exito').style.display = 'flex';
+                    
+                    // Detener animación del dinero
+                    document.getElementById('cajero-container').classList.remove('animacion-dinero-activa');
+                    document.getElementById('cajero-container').classList.add('animacion-dinero-inactiva');
+                    
+                    // Activar animación de la tarjeta
+                    document.getElementById('cajero-container').classList.remove('animacion-tarjeta-inactiva');
+                    document.getElementById('cajero-container').classList.add('animacion-tarjeta-activa');
+                    
+                }, 5000);
+                
+            }, 4000);
+        });
+    </script>
+</body>
+</html>
